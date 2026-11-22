@@ -47,7 +47,7 @@ test('the page explains itself, keeps the human contract, talks only to itself, 
   for (const id of ['result', 'watch', 'try', 'what', 'words', 'start', 'how', 'blueprint', 'contract', 'adoption', 'paper', 'business']) assert.match(html, new RegExp('<section id="' + id + '"'), id);
   assert.match(html, /It does not give legal advice, decide anything, file anything or send anything\./);
   assert.match(html, /A claim that misses its bar is kept and shown as failed\./);
-  assert.match(app, /pass \? 'HELD' : 'FAILED'/);
+  assert.match(app, /pass \? 'PASSED' : 'FAILED'/);
   assert.match(M.LABEL, /^ASSISTS ONLY\. A qualified human must review this/);
   assert.match(html, /connect-src 'self'/);
   assert.match(html, /Powered by the Konomi architecture, created by Thomas Frumkin/);

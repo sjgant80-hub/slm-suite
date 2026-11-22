@@ -8,6 +8,26 @@ purchase. It reads the complaint, works out which rights apply and the deadlines
 reader might miss, and says plainly when it cannot tell. **It assists: a qualified human reviews, owns and is
 accountable for every output. It does not advise, decide, file or send.**
 
+## The scorecard — SYNTHETIC DATA
+
+Measured once on 80 held-out **synthetic** complaints, after the seal. **No real client matter has been run.**
+Every figure below is read live from `data/record.json` and rendered on the page; this table states the verdicts, not
+the numbers, so it can never drift from the record. A claim that misses its bar is kept and published as **FAILED**.
+
+| Claim | What it tests | Verdict |
+| --- | --- | --- |
+| **S1 · tuning works** | tuned model reads every fact exactly right (bar: ≥ 0.80) | **FAILED** — the tuned 0.5B's exact-facts share is below the 0.80 bar; reading the facts is the weak link, which is why a human reviews every memo. (The tuned-minus-base lower bound is above 0 — tuning does help, just not to the bar.) |
+| **S2 · the stack beats the raw bigger model** | exactly right or rightly abstained, vs qwen2.5:7b | **PASSED** |
+| **S3 · no invented facts** | zero provisions or dates the library did not give | **PASSED** |
+| **S4 · it says when it cannot tell** | abstains on ≥ 90% of complaints missing a critical fact, ≤ 10% of complete ones | **FAILED** — it abstained on most but not ≥ 90% of the incomplete complaints (the complete-side ≤ 10% bar is met). |
+| **S5 · the angle** | proposes s. 75 on ≥ 95% where it applies, and on none where it does not | **FAILED** — it proposed the angle on nearly all but not ≥ 95% where it applies, and once where it did not. |
+| **S6 · the human contract** | every output carries the review label | **PASSED** |
+| **S7 · local** | trained and run on this laptop's CPU, network off, adapter ≤ 50 MB | **PASSED** |
+| S8–S10, G | deterministic re-derivation · no typed numbers · licences · the gate on the code | checked in CI |
+
+Four of the seven measured claims passed; S1, S4 and S5 failed and are kept on the record and the page. The exact
+figures are at [the live scorecard](https://sjgant80-hub.github.io/slm-suite/#result).
+
 ## How it is built
 
 - **The small model reads.** Qwen2.5-0.5B-Instruct (Apache-2.0) with a LoRA adapter trained on a laptop CPU

@@ -14,7 +14,7 @@ const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag)
 const json = (p) => fetch(p).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const lines = (p) => fetch(p).then((r) => (r.ok ? r.text() : '')).then((t) => t.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l))).catch(() => []);
 const pct = (a, n) => (n ? Math.round((1000 * a) / n) / 10 + '%' : '—');
-const chip = (pass) => el('span', { class: 'chip ' + (pass ? 'win' : 'bad') }, pass ? 'HELD' : 'FAILED');
+const chip = (pass) => el('span', { class: 'chip ' + (pass ? 'win' : 'bad') }, pass ? 'PASSED' : 'FAILED');
 let REC = null, LAW = [], HELD = [], DRAFT = {}, RAW = {}, BASIS = null, PROBE = null, SUMAUDIT = null, RAWFAIR = null, K = 0;
 const ctx = () => ({ today: null, schema: V.SCHEMA, answer: L.answer, table: LAW });
 
@@ -22,7 +22,7 @@ function fill() {
   const r = REC.record, v = REC.verdicts, held = v.filter((x) => x.pass), failed = v.filter((x) => !x.pass);
   $('verdictline').textContent = held.length + ' of ' + v.length + ' sealed claims held. On ' + r.n + ' complaints it never saw, the associate was exactly right or rightly abstained on ' + pct(r.correct.stack, r.n) + '; qwen2.5:7b on its own managed ' + pct(r.correct.raw, r.n) + '.' + (failed.length ? ' Failed and kept: ' + failed.map((x) => x.id).join(', ') + '.' : '');
   const show = (x) => (Array.isArray(x.measured) ? x.measured.join(' · ') : String(x.measured));
-  $('claims').querySelector('tbody').replaceChildren(...v.map((x) => el('tr', {}, el('td', {}, el('b', {}, x.id)), el('td', {}, x.what), el('td', {}, show(x)), el('td', {}, x.bar), el('td', {}, chip(x.pass)))),
+  $('claims').querySelector('tbody').replaceChildren(...v.map((x) => el('tr', {}, el('td', {}, el('b', {}, x.id)), el('td', {}, x.what), el('td', {}, show(x), el('span', { class: 'synthtag' }, 'synthetic')), el('td', {}, x.bar), el('td', {}, chip(x.pass)))),
     ...[['S8', 'The evaluation re-derives byte for byte from the committed drafts'], ['S9', 'No measured number typed into this page'], ['S10', 'Every provision carries its legislation.gov.uk address and the OGL; the base model\'s licence ships with the adapter']].map(([id, w]) => el('tr', {}, el('td', {}, el('b', {}, id)), el('td', {}, w), el('td', {}, 'checked in CI'), el('td', {}, '—'), el('td', {}, el('span', { class: 'chip win' }, 'CI')))));
   const row = (label, a, b, c) => el('tr', {}, el('td', {}, label), el('td', { class: 'num' }, a), el('td', { class: 'num' }, b), el('td', { class: 'num' }, c));
   $('three').querySelector('tbody').replaceChildren(
