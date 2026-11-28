@@ -141,3 +141,15 @@ test('house: the credit line, the supplier, support terms and the name Kar are o
   const t = flat(html);
   for (const s of ['Powered by the Konomi architecture, created by Thomas Frumkin.', 'AI Native Solutions', 'Built by Kar', 'Support is agreed per deployment']) assert.ok(t.includes(s), s);
 });
+test('house: every failed sealed claim is named before any fold, in an element the page marks as failed', () => {
+  const failed = JSON.parse(read('claims.json')).claims.filter((c) => c.pass === false).map((c) => c.id);
+  let open = html.slice(html.indexOf('<body')); for (;;) { const t = open.replace(/<details\b(?:(?!<details\b)[\s\S])*?<\/details>/g, ' '); if (t === open) break; open = t; }
+  assert.ok(failed.length > 0, 'the record has failed claims, so this test must see them');
+  const row = (id) => { const at = open.indexOf(`data-claim="${id}"`); if (at < 0) return ''; const start = open.lastIndexOf('<div', at); return open.slice(start, open.indexOf('</div></div>', at)); };
+  for (const id of failed) {
+    const r = row(id);
+    assert.ok(r.startsWith('<div class="srow red"'), `failed claim ${id} is not in a red row before any fold`);
+    assert.ok(r.includes('<span class="tag rd">FAILED</span>'), `failed claim ${id} is not marked FAILED`);
+  }
+  for (const c of JSON.parse(read('claims.json')).claims.filter((x) => x.pass)) assert.ok(row(c.id).includes('HELD'), c.id);
+});

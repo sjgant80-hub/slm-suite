@@ -14,6 +14,15 @@ if (rec) {
   const r = rec.record, v = rec.verdicts, held = v.filter((x) => x.pass).length;
   const fill = { stack: pct(r.correct.stack, r.n), raw: pct(r.correct.raw, r.n), held: String(held), claims: String(v.length) };
   document.querySelectorAll('[data-rec]').forEach((e) => { const k = e.getAttribute('data-rec'); if (k in fill) e.textContent = fill[k]; });
+  // each sealed claim's measured number, in plain words, from the record (never typed into the page)
+  const of = (s) => (typeof s === 'string' && /^\d+\/\d+$/.test(s) ? s.replace('/', ' of ') : s);
+  const MEAS = {
+    S1: (m) => of(m[0]) + ' complaints', S2: (m) => of(m[0]) + ' complaints; the big model ' + of(m[1]),
+    S3: (m) => String(m), S4: (m) => of(m[0]) + ' of those; and ' + of(m[1]) + ' complete ones',
+    S5: (m) => of(m[0]) + ' where it applies; and ' + m[1] + ' where it does not', S6: (m) => of(m),
+    S7: (m) => (m[0] === 'cpu' ? 'on the laptop’s CPU' : m[0]) + ', ' + (m[1] ? 'offline' : 'online') + ', ' + Math.round(m[2] / 1e5) / 10 + ' MB',
+  };
+  for (const x of v) { const e = document.querySelector('[data-meas="' + x.id + '"]'); if (e) { try { e.textContent = (MEAS[x.id] || String)(x.measured); } catch { e.textContent = JSON.stringify(x.measured); } } }
   for (const x of v) { faces.push(x.pass === true); labels.push(x.id + ' · ' + x.what + ' · ' + (x.pass ? 'held' : 'failed, kept in view')); }
   $('facet').textContent = held + ' of ' + v.length + ' sealed claims held · the failures stay in view · point at the crystal';
 }

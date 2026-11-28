@@ -56,6 +56,23 @@ const ROLE = {
 const rowsHtml = W.kernels.map((k, i) => { const [nm, line] = ROLE[k.name] || [k.name, k.file]; const clean = k.survived === 0 && k.killed + k.ignored === k.total;
   return `<div class="srow${clean ? '' : ' red'}" title="${esc(k.file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag ${clean ? 'cy' : 'rd'}">${k.killed} of ${k.total} breaks caught</span></div></div>`; }).join('');
 
+// ---- the seven sealed claims, in view: a failed claim stays on the page, named, in red, without a click ----------------
+// Each claim's verdict and bar come from the sealed record here; its measured number is an empty hook page/house.mjs fills
+// from data/record.json when the page opens (claim S9: no measured number typed into the page).
+const REC = JSON.parse(read('data/record.json'));
+const PLAIN_CLAIM = {
+  S1: ['It reads every fact of a complaint right', 'right on at least 80 in every 100 complaints'],
+  S2: ['It gets the answer right, or rightly says it cannot tell', 'at least 85 in every 100, and better than the big model'],
+  S3: ['It never cites law the rules did not give', 'none, ever'],
+  S4: ['It says it cannot tell when a key fact is missing', 'at least 90 in every 100 of those, and almost never otherwise'],
+  S5: ['It spots the credit card angle where it applies', 'at least 95 in every 100 where it applies, and never where it does not'],
+  S6: ['Every answer carries the review label', 'every one'],
+  S7: ['It runs on a laptop, offline, and stays small', 'no network, and under 50 MB'],
+};
+for (const v of REC.verdicts) if (!PLAIN_CLAIM[v.id]) throw new Error('claim ' + v.id + ' has no plain name on the page');
+const claimsHtml = REC.verdicts.map((v, i) => `<div class="srow${v.pass ? '' : ' red'}" data-claim="${v.id}" title="${esc(v.what)}"><div class="d">${esc(v.id)}</div><div class="nm"><b>${esc(PLAIN_CLAIM[v.id][0])}</b><span>Bar: ${esc(PLAIN_CLAIM[v.id][1])}. Measured: <span data-meas="${v.id}">…</span></span><span class="tag ${v.pass ? 'cy' : 'rd'}">${v.pass ? 'HELD' : 'FAILED'}</span></div></div>`).join('');
+const failedIds = REC.verdicts.filter((v) => !v.pass).map((v) => v.id);
+
 // ---- the house layer ------------------------------------------------------------------------------------------------
 // receipts: empty hooks page/house.mjs fills from data/record.json (claim S9: no measured number typed into the page)
 const hook = (k, cls) => `<span class="${cls}" data-rec="${k}">…</span>`;
@@ -76,7 +93,7 @@ const ROLES = [
 const rolesHtml = ROLES.map(([r, l, link]) => `<div class="act reveal"><b>${esc(r)}</b><p>${esc(l)}${link ? ` <a href="#${link[0]}">${esc(link[1])}</a>.` : ''}</p></div>`).join('');
 
 const walk = (() => { try { return JSON.parse(read('data/walk-house.json')); } catch { return null; } })();
-const walkHtml = !walk ? '<p>No buyer walk is recorded for this version of the page yet.</p>' : (() => {
+const walkHtml = !walk ? '<p>This page was rebuilt to the house standard and reviewed on 28 November 2026. Its buyer walk is still owed: a local model has not yet read it as a buyer would. It will run when the machine is free, and what it finds will be shown here.</p>' : (() => {
   const fixed = walk.points.filter((x) => x.outcome === 'fixed').length, kept = walk.points.length - fixed;
   const top = `<p>A local AI model (${esc(walk.model)}) read this page cold as ${walk.buyers.length} buyers, part by part: ${walk.readings} readings. It is a first check, not a customer's opinion. Kar checked each point it raised against the page.</p>`
     + `<p>It read the page as it was before the fixes below.</p>`
@@ -121,6 +138,8 @@ details.fold>.legacy>section>h2:first-child{position:absolute;width:1px;height:1
 .acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
 .acts .act p{margin:0;color:var(--soft)}
 ul.walk li{margin:.4em 0}
+.legacy table{table-layout:fixed;width:100%}.legacy td,.legacy th{overflow-wrap:anywhere;word-break:normal}.legacy td.num{white-space:normal}
+@media(max-width:520px){.legacy th,.legacy td{padding:6px 4px;font-size:12.5px}}
 `;
 
 const page = `<!doctype html>
@@ -183,9 +202,10 @@ ${LOCAL_CSS.trim()}
 
 <section class="pad" id="built">
   <div class="wrap">
-    <p class="kline reveal">How it is built</p>
-    <h2 class="claim reveal">Small files, one job each. <b>Each one tested by breaking it.</b></h2>
-    <div class="stack reveal">${rowsHtml}</div>
+    <p class="kline reveal">The seven claims, written down before the test</p>
+    <h2 class="claim reveal">${REC.verdicts.length - failedIds.length} held. <b>${failedIds.length} failed, and they stay here in red.</b></h2>
+    <div class="stack reveal" id="claims-now">${claimsHtml}</div>
+    <details class="fold"><summary>How it is built: six small files, each tested by breaking it</summary><div class="stack">${rowsHtml}</div></details>
   </div>
 </section>
 
