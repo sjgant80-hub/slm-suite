@@ -77,8 +77,8 @@ const failedIds = REC.verdicts.filter((v) => !v.pass).map((v) => v.id);
 // receipts: empty hooks page/house.mjs fills from data/record.json (claim S9: no measured number typed into the page)
 const hook = (k, cls) => `<span class="${cls}" data-rec="${k}">…</span>`;
 const receipts = [
-  { n: hook('stack', 'now'), lab: 'of the test complaints it got exactly right, or rightly said it could not tell. The small model, inside the checks. Test complaints are made up, not real cases.', src: 'data/record.json', what: 'the sealed record' },
-  { n: hook('raw', 'bad'), lab: 'for a model fourteen times bigger, asked on its own, on the same complaints. Shown in red as the thing it is measured against.', src: 'data/record.json', what: 'the same record' },
+  { n: hook('stack', 'now'), lab: 'of the test complaints it got exactly right: the right claim, remedy and dates. Or it rightly said a key fact was missing. The complaints are made up.', src: 'data/record.json', what: 'the sealed record' },
+  { n: hook('raw', 'was'), lab: 'for a model fourteen times bigger, asked on its own, on the same complaints. This is the comparison, not a failure, so it is not shown in red.', src: 'data/record.json', what: 'the same record' },
   { n: `${hook('held', 'now')}<span class="was" style="font-size:.42em"> of ${hook('claims', '')}</span>`, lab: 'claims held that were written down, with their bar, before any test was read. The ones that failed are kept and shown as failed.', src: 'CLAIMS.md', what: 'the claims, written first' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
@@ -116,7 +116,7 @@ const intro = (id, html) => {
   const ps = [...html.matchAll(/\n  <p( class="muted")?>(?:(?!<\/p>)[\s\S])*<\/p>/g)].map((m) => m[0]);
   if (!ps.length) throw new Error('the part ' + id + ' lost its introduction');
   let out = html; for (const q of ps) out = out.replace(q, '');
-  return out.replace('</h2>', `</h2>\n  ${PLAIN[id]}\n  <details class="fold"><summary>The original words for this box</summary><div class="legacy">${ps.join('')}</div></details>`);
+  return out.replace('</h2>', `</h2>\n  ${PLAIN[id]}\n  <details class="fold"><summary>This box’s original description, word for word</summary><div class="legacy">${ps.join('')}</div></details>`);
 };
 const glassHtml = GLASS.map((id) => intro(id, parts.find((p) => p.id === id).html)).join('\n');
 const jump = links.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('');
@@ -165,7 +165,8 @@ ${LOCAL_CSS.trim()}
   <div class="wrap hero-in">
     <p class="eyebrow reveal">A small model that reads; the law that reasons</p>
     <h1>A legal helper that shows its working, and <em>never makes up the law.</em></h1>
-    <p class="lede reveal">It reads a shopper's complaint and works out their rights under UK consumer law. A small model reads the facts. Rules taken from the real law work out the answer. If a fact is missing, it says so. A qualified person checks every answer.</p>
+    <p class="lede reveal">It reads a shopper's complaint and works out their rights under UK consumer law. A small model reads the facts. Rules taken from the real law work out the answer. If a fact is missing, it says so.</p>
+    <p class="sub reveal">A qualified person, such as a solicitor, checks every answer before anyone relies on it.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">Reading the sealed record.</p>
 </header>
@@ -202,7 +203,7 @@ ${LOCAL_CSS.trim()}
 
 <section class="pad" id="built">
   <div class="wrap">
-    <p class="kline reveal">The seven claims, written down before the test</p>
+    <p class="kline reveal">The seven claims, each written down with its bar before any test was read</p>
     <h2 class="claim reveal">${REC.verdicts.length - failedIds.length} held. <b>${failedIds.length} failed, and they stay here in red.</b></h2>
     <div class="stack reveal" id="claims-now">${claimsHtml}</div>
     <details class="fold"><summary>How it is built: six small files, each tested by breaking it</summary><div class="stack">${rowsHtml}</div></details>
@@ -222,7 +223,7 @@ ${LOCAL_CSS.trim()}
     <p class="kline reveal">Said straight</p>
     <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
-      <p>It does not give legal advice. A qualified person checks every answer and owns any use of it.</p>
+      <p>It does not give legal advice. It works out rights and dates as a first screen; that is information for a qualified person, such as a solicitor, to check. That person owns any use of it.</p>
       <p>Every test complaint is made up by this repository's own generator. No real client matter has been run.</p>
       <p>It covers one narrow area: shoppers' claims about goods, services and online buying, in England and Wales.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">

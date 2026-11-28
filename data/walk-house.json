@@ -1,0 +1,71 @@
+{
+ "model": "qwen2.5:7b",
+ "at": "2026-11-28",
+ "page": "index.html",
+ "snapshotSha256": "83143cc986a858127a82b09b820800602d2b0c527f1928cc2d6940cdc00a30ef",
+ "buyers": [
+  "the CFO of a 400-person firm",
+  "the CTO who also owns security",
+  "the COO who runs the teams that would use it",
+  "the owner-manager of a 12-person business with no technical staff"
+ ],
+ "parts": 6,
+ "readings": 24,
+ "points": [
+  {
+   "outcome": "fixed",
+   "point": "\"A qualified person checks every answer\": who? (all four buyers)",
+   "why": "The opening now says a qualified person, such as a solicitor, checks every answer before anyone relies on it."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Exactly right, or rightly said it could not tell\" was not defined.",
+   "why": "The receipt now says what exactly right means: the right claim, remedy and dates, or it said it could not tell because a key fact was missing."
+  },
+  {
+   "outcome": "fixed",
+   "point": "The big model's score was shown \"in red as the thing it is measured against\", which reads as a failure.",
+   "why": "Red is kept for failures only. The comparison is now shown in grey, and the receipt says it is the comparison, not a failure."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The original words for this box\" was unclear.",
+   "why": "The fold now says: this box's original description, word for word."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The seven claims, written down before the test\" was unclear.",
+   "why": "It now says each claim was written down with its bar before any test was read."
+  },
+  {
+   "outcome": "fixed",
+   "point": "It says it gives no legal advice, yet it gives remedies and deadlines.",
+   "why": "The limits now say it works out rights and dates as a first screen, information for a qualified person to check, who owns any use of it."
+  },
+  {
+   "outcome": "not changed",
+   "point": "The contents row of links reads as a run-on sentence.",
+   "why": "It is the page's row of links; a screen reader announces it as navigation. The walk read the page as text."
+  },
+  {
+   "outcome": "not changed",
+   "point": "Two different deadlines in the example (2026-11-02 and 2032-10-03) look inconsistent.",
+   "why": "They are two different rights from the law: the short-term right to reject and the six-year limit. The memo labels each one."
+  },
+  {
+   "outcome": "not changed",
+   "point": "Section 75, held-out, the gate and other legal and test terms inside the folded parts.",
+   "why": "They are explained in the old page's \"Words on this page\" list, kept word for word one click away."
+  },
+  {
+   "outcome": "not changed",
+   "point": "How a user types in a complaint, and what happens if the reviewer fails.",
+   "why": "The page shows both boxes, recorded and live; the review is the deploying firm's process, which the page says it does not replace."
+  },
+  {
+   "outcome": "not changed",
+   "point": "The Konomi credit line explains nothing.",
+   "why": "It is a fixed credit line, written as the estate's rules require."
+  }
+ ]
+}

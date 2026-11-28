@@ -1,0 +1,178 @@
+{
+ "file": "index.html (the page as a visitor sees it)",
+ "model": "qwen2.5:7b",
+ "parts": 6,
+ "chars": 31814,
+ "started": "2026-11-28T16:08:51.802Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "part": 1,
+   "seconds": 178,
+   "reply": "- \"A qualified person checks every answer.\" This statement is vague and does not specify how often or under what conditions the checks are performed.\n- \"The result Watch it work Try your own facts What it is Words Start here How it works Blueprint What it will not do Adoption White paper For business\" This section seems to be a navigation or menu, but it lacks context on what these sections contain or how they are relevant to the product.\n- \"86.3% of the test complaints it got exactly right, or rightly said it could not tell. The small model, inside the checks.\" This statistic is impressive, but it is not clear what \"the small model, inside the checks\" refers to.\n- \"1.3% for a model fourteen times bigger, asked on its own, on the same complaints. Shown in red as the thing it is measured against.\" It is unclear what \"1.3%\" refers to and how it is being compared to the \"fourteen times bigger model.\""
+  },
+  {
+   "who": "CFO",
+   "part": 2,
+   "seconds": 171,
+   "reply": "- The deadline for the short-term right to reject is given as 2026-11-02, but the deadline for the six-year limitation period is given as 2032-10-03. This seems inconsistent, as the short-term right to reject should typically expire before the six-year limitation period. Please clarify the correct dates.\n\n- The text mentions that the model does not give legal advice, but it provides detailed legal provisions and deadlines. It might be clearer to state explicitly that the model is not intended to replace professional legal advice.\n\n- The phrase \"The seven claims, written down before the test\" is not clear. It would be helpful to provide a brief explanation of what these seven claims are and how they were used in the testing process.\n\n- The text states that the model runs on a laptop, offline, and stays small, but it does not specify the exact file size or the exact hardware requirements. It would be useful to provide more details on the system's resource usage."
+  },
+  {
+   "who": "CFO",
+   "part": 3,
+   "seconds": 172,
+   "reply": "- \"A qualified human reviews every word, and must: the small model's reading of the facts is the weak link, as the result below shows.\" This sentence is unclear about the specific role of the human reviewer. Does the human review every word of the model's output, or only the weak links identified by the model?\n\n- \"Failed and kept: S1, S4, S5.\" This is unclear. What does \"kept\" mean in this context? Does it mean the claims were retained or that they passed some criteria?\n\n- \"The tuned 0.5B, inside the stack | The same model untuned, inside the stack | qwen2.5:7b on its own | exactly right, or rightly abstained | 86.3% | 28.8% | 1.3% |\" The percentages seem to be for different models, but the context is not clear. What exactly are these percentages measuring, and how are they related to the models' performance?\n\n- \"The lower bound of the associate minus each, paired over the same complaints: 0.775 and 0.7875.\" This is unclear. What does \"lower bound of the associate minus each\" mean, and how are these values calculated?"
+  },
+  {
+   "who": "CFO",
+   "part": 4,
+   "seconds": 157,
+   "reply": "- \"No real client matter has been run.\" This statement is unclear about whether the synthetic data is sufficient to demonstrate the model's capabilities or if it lacks practical application.\n\n- \"S1 missed its bar (tuned at least 0.80 and lower bound above 0; measured 40/80 · 1/80 · 0.375); S4 missed its bar (at least 0.90, and at most 0.10; measured 18/21 · 1/59); S5 missed its bar (at least 0.95, and none; measured 18/19 · 1).\" The interpretation of these metrics is not clear without understanding the context of the thresholds and the exact meaning of \"missed its bar.\"\n\n- \"The gate withholds it if it mentions law or dates and checks nothing else about it; the audit under the result counts how often it is wrong.\" This statement is unclear about the criteria for withholding the summary and the exact process of the audit.\n\n- \"node --test test/suite.test.mjs , node tools/data.mjs --check and node tools/eval.mjs --check.\" The instructions for running the tests are unclear and could be more detailed, especially for someone who is not familiar with the setup."
+  },
+  {
+   "who": "CFO",
+   "part": 5,
+   "seconds": 127,
+   "reply": "- The exact definition of \"stack\" and \"raw model\" is not provided, making it unclear what these terms refer to in the context of the evaluation.\n- The phrase \"paired bootstrap\" is used without explanation, which might be confusing without additional context.\n- The cost case example uses \"hours a week\" and \"people\" without specifying the exact roles or tasks, which could make it difficult to apply these figures to a specific business scenario.\n- The term \"one-line summary\" is mentioned but not defined, which could be unclear without further explanation."
+  },
+  {
+   "who": "CFO",
+   "part": 6,
+   "seconds": 125,
+   "reply": "- \"No seats, no meter, nothing leaves.\" This statement is unclear and could be misleading. It's not clear what \"nothing leaves\" means in the context of data privacy and usage.\n\n- \"The share taken off is yours to estimate; the held-out result above is the evidence for it.\" This is unconvincing because it doesn't provide a clear method for estimating the share or how the held-out result was derived.\n\n- \"S1: extracted facts all exactly right: the tuned model, and tuned minus base (paired lower bound), measured 40/80 · 1/80 · 0.375.\" This is difficult to interpret due to the mathematical notation used without clear explanation of what the numbers represent.\n\n- \"The original footer: licences and credits.\" This is vague and does not provide specific information about the licenses and credits mentioned."
+  },
+  {
+   "who": "CTO",
+   "part": 1,
+   "seconds": 181,
+   "reply": "- \"A qualified person checks every answer.\" Who exactly is a qualified person, and what qualifications do they have? This is not specified.\n\n- \"The result Watch it work Try your own facts What it is Words Start here How it works Blueprint What it will not do Adoption White paper For business\" - This section seems to be a navigation or menu, but it lacks context on what these links or sections contain. It's unclear what each of these sections entails.\n\n- \"86.3% of the test complaints it got exactly right, or rightly said it could not tell.\" - It's not clear what \"exactly right\" means in this context. Does it mean the model provided a correct answer, or did it correctly identify when it couldn't determine an answer?\n\n- \"1.3% for a model fourteen times bigger, asked on its own, on the same complaints. Shown in red as the thing it is measured against.\" - It's unclear what \"1.3%\" refers to. Is it the accuracy of the larger model, or is it a comparison metric? The context is not provided."
+  },
+  {
+   "who": "CTO",
+   "part": 2,
+   "seconds": 167,
+   "reply": "- \"S1 It reads every fact of a complaint right Bar: right on at least 80 in every 100 complaints. Measured: 40 of 80 complaints FAILED\" - This suggests the system is not performing as claimed, which is unclear.\n\n- \"S2 It gets the answer right, or rightly says it cannot tell Bar: at least 85 in every 100, and better than the big model. Measured: 69 of 80 complaints; the big model 1 of 80 HELD\" - The comparison with the \"big model\" is unclear and could be misleading.\n\n- \"S5 It spots the credit card angle where it applies Bar: at least 95 in every 100 where it applies, and never where it does not. Measured: 18 of 19 where it applies; and 1 where it does not FAILED\" - The failure rate when the credit card angle does not apply is concerning.\n\n- \"S1 It reads every fact of a complaint right Bar: right on at least 80 in every 100 complaints. Measured: 40 of 80 complaints FAILED\" - This is repeated and does not provide additional clarity, making it redundant."
+  },
+  {
+   "who": "CTO",
+   "part": 3,
+   "seconds": 199,
+   "reply": "- \"A qualified human reviews every word, and must: the small model's reading of the facts is the weak link, as the result below shows.\" This sentence is unclear. It's not clear what \"every word\" refers to, and the statement about the weak link is somewhat ambiguous without more context.\n\n- \"S4 | abstained on the complaints missing a critical fact, and on the complete ones | 18/21 · 1/59 synthetic | at least 0.90, and at most 0.10 | FAILED\" The phrase \"and on the complete ones\" is unclear. It's not clear what \"complete ones\" refers to in this context.\n\n- \"Of qwen2.5:7b’s 80 answers, 25 came back empty. Asked again with byte-for-byte the same request, 21 were stopped by Ollama again (“prediction aborted, token repeat limit reached”: the model kept repeating the same token inside its JSON answer), and 4 answered normally this time, so on a machine other jobs were sharing, the stop does not repeat every time.\" This sentence is complex and contains multiple unclear elements. It's not clear what \"the stop does not repeat every time\" means in the context of the model's behavior.\n\n- \"The lower bound of the associate minus each, paired over the same complaints: 0.775 and 0.7875. Both runs: temperature 0, seed 7, room for 600 tokens where the sealed run allowed 400, so more room for it, never less.\" The phrase \"never less\" is unclear. It's not clear what"
+  },
+  {
+   "who": "CTO",
+   "part": 4,
+   "seconds": 152,
+   "reply": "- \"No real client matter has been run.\" This statement is unclear without context on what \"real client matter\" means and how it differs from the synthetic data used.\n\n- \"S1 missed its bar (tuned at least 0.80 and lower bound above 0; measured 40/80 · 1/80 · 0.375); S4 missed its bar (at least 0.90, and at most 0.10; measured 18/21 · 1/59); S5 missed its bar (at least 0.95, and none; measured 18/19 · 1).\" The criteria and measurements for S1, S4, and S5 are not fully explained, making it hard to understand the context and significance of these results.\n\n- \"The gate withholds it if it mentions law or dates and checks nothing else about it; the audit under the result counts how often it is wrong.\" This sentence is unclear about what \"it\" refers to and how the audit is conducted.\n\n- \"node tools/data.mjs --check and node tools/eval.mjs --check.\" The specific steps and expected outcomes for running these commands are not detailed, making it difficult to verify the functionality on one's own machine."
+  },
+  {
+   "who": "CTO",
+   "part": 5,
+   "seconds": 297,
+   "reply": "- \"It does not give legal advice, decide anything, file anything or send anything.\" This statement is clear, but it might be helpful to have a more detailed explanation of what the system can and cannot do to avoid any potential misunderstandings.\n\n- \"The verified table: 14 provisions, each with its legislation.gov.uk address, under the OGL.\" While this is clear, it would be beneficial to know how frequently these provisions are updated and how the system ensures the table remains current.\n\n- \"The trained LoRA adapter, with the base model's Apache-2.0 licence.\" It would be helpful to know if the LoRA adapter can be modified or customized by users and what the implications of using a modified adapter might be.\n\n- \"The cost case for one intake\" provides a cost comparison, but it would be more convincing if it included a breakdown of the costs for different types of cases or scenarios to better illustrate the potential savings."
+  },
+  {
+   "who": "CTO",
+   "part": 6,
+   "seconds": 142,
+   "reply": "- \"No seats, no meter, nothing leaves.\" This statement is unclear without context. What exactly does \"nothing leaves\" mean in terms of data handling and security?\n\n- \"The share taken off is yours to estimate; the held-out result above is the evidence for it.\" This is unconvincing because it does not provide a clear method or basis for estimating the share taken off, making it hard to trust the claim.\n\n- \"25 of its answers came back empty, most because Ollama stopped it repeating itself; on the 55 it did give, it was exactly right on 1.\" This is difficult to interpret without additional context on what constitutes a \"correct\" answer and the significance of the 1 correct answer out of 55.\n\n- \"The original footer: licences and credits\" is missing specific details on the licenses and credits, making it hard to verify the sources and permissions."
+  },
+  {
+   "who": "COO",
+   "part": 1,
+   "seconds": 170,
+   "reply": "- \"A qualified person checks every answer.\" Who exactly is a qualified person, and what qualifications do they need to have?\n\n- \"The result Watch it work Try your own facts What it is Words Start here How it works Blueprint What it will not do Adoption White paper For business\" - This section seems to be a navigation menu rather than part of the explanation. It's unclear how it fits into the flow of the product description.\n\n- \"86.3% of the test complaints it got exactly right, or rightly said it could not tell.\" - What does \"rightly said it could not tell\" mean? Is this a measure of the model's accuracy, or is it indicating uncertainty?\n\n- \"The original words for this box\" - This phrase is confusing and doesn't provide any additional information. It seems to be a placeholder or a mistake."
+  },
+  {
+   "who": "COO",
+   "part": 2,
+   "seconds": 146,
+   "reply": "- The page does not specify what happens if the \"qualified human\" fails to review the answer. How will the system ensure accountability if no one reviews the output?\n\n- The deadline for the short-term right to reject is given as 2026-11-02, but the six-year limitation period ends on 2032-10-03. Is this a typo, or is there a specific reason for the discrepancy?\n\n- The section on \"What it does not claim\" mentions that it does not give legal advice, but it still provides a remedy and deadlines. How can a non-qualified user understand and act on these without legal advice?\n\n- The page states that the system runs on a laptop offline, but it does not specify how the user would input the complaint details or view the results. What is the user interface like, and how does it work in practice?"
+  },
+  {
+   "who": "COO",
+   "part": 3,
+   "seconds": 347,
+   "reply": "- \"A qualified human reviews every word, and must: the small model's reading of the facts is the weak link, as the result below shows.\" This sentence is unclear. What exactly does \"every word\" refer to, and why is the small model's reading of the facts considered the weak link?\n\n- \"S4 | abstained on the complaints missing a critical fact, and on the complete ones | 18/21 · 1/59 synthetic | at least 0.90, and at most 0.10 | FAILED\" This line is confusing. What does \"abstained on the complaints missing a critical fact, and on the complete ones\" mean in this context? It's not clear what \"complete ones\" refers to.\n\n- \"Of qwen2.5:7b’s 80 answers, 25 came back empty. Asked again with byte-for-byte the same request, 21 were stopped by Ollama again (“prediction aborted, token repeat limit reached”: the model kept repeating the same token inside its JSON answer), and 4 answered normally this time, so on a machine other jobs were sharing, the stop does not repeat every time.\" This sentence is unclear. Why does the model keep repeating the same token, and how does this affect the overall performance?\n\n- \"The lower bound of the associate minus each, paired over the same complaints: 0.775 and 0.7875. Both runs: temperature 0, seed 7, room for 600 tokens where the sealed run allowed 400, so more room for it, never less.\" This line is unclear. What does \"lower"
+  },
+  {
+   "who": "COO",
+   "part": 4,
+   "seconds": 282,
+   "reply": "- \"No real client matter has been run.\" This statement is unclear without context on what \"real client matter\" means and how it differs from synthetic data. \n\n- \"The associate cited nothing the library did not give (0).\" This phrase is ambiguous. It's not clear what \"the associate cited\" refers to or what \"0\" represents in this context.\n\n- \"S1 missed its bar (tuned at least 0.80 and lower bound above 0; measured 40/80 · 1/80 · 0.375); S4 missed its bar (at least 0.90, and at most 0.10; measured 18/21 · 1/59); S5 missed its bar (at least 0.95, and none; measured 18/19 · 1).\" The metrics and thresholds are unclear and difficult to interpret without a clear explanation of what these numbers represent.\n\n- \"One line is the model's own words: its one-sentence summary of the complaint.\" This is unclear as to what \"one line\" specifically refers to in the context of the model's output."
+  },
+  {
+   "who": "COO",
+   "part": 5,
+   "seconds": 235,
+   "reply": "- \"It does not give legal advice, decide anything, file anything or send anything.\" This statement is clear, but it would be helpful to know how the system provides feedback or guidance to the human reviewers.\n\n- \"A qualified human reviews it and owns any use of it.\" It's not clear what specific actions the human reviewer needs to take or what the process for reviewing the outputs looks like in detail.\n\n- \"The cost case for one intake\" - The example intake costs are given, but the specific numbers for hours, share taken off, and people are placeholders. These need to be filled in with actual figures for a meaningful cost analysis.\n\n- \"Route | What it means | A year | Over 3 years |\" - The table provides a comparison but lacks the actual numbers for the \"Today\" and \"Rent AI assistant seats\" scenarios. These should be filled in with concrete figures for clarity."
+  },
+  {
+   "who": "COO",
+   "part": 6,
+   "seconds": 212,
+   "reply": "- \"No one yet: this is the showcase.\" This statement is unclear about the timeline for real-world usage. When can we expect real clients to start using it?\n\n- \"The code is MIT.\" This is vague. What specific parts of the codebase are covered by the MIT license, and are there any proprietary components?\n\n- \"S1: extracted facts all exactly right: the tuned model, and tuned minus base (paired lower bound), measured 40/80 · 1/80 · 0.375.\" The metrics provided are not fully clear. What do the numbers 40/80, 1/80, and 0.375 represent in this context?\n\n- \"The original footer: licences and credits.\" This is too brief. Can you provide more details on the specific licenses and credits involved, especially regarding the base model and the law library?"
+  },
+  {
+   "who": "OWNER",
+   "part": 1,
+   "seconds": 231,
+   "reply": "- \"A qualified person checks every answer.\" This is a bit vague. Who exactly is a qualified person, and what kind of checks do they perform?\n\n- \"The result Watch it work Try your own facts What it is Words Start here How it works Blueprint What it will not do Adoption White paper For business\" This section seems to be a list of links or sections, but it's not clear what each link or section contains.\n\n- \"86.3% of the test complaints it got exactly right, or rightly said it could not tell.\" This percentage is helpful, but it would be more convincing if there were more details about the types of complaints and the context in which this accuracy was measured.\n\n- \"The original words for this box\" This phrase is unclear. It's not immediately clear what \"the original words\" refers to in this context."
+  },
+  {
+   "who": "OWNER",
+   "part": 2,
+   "seconds": 140,
+   "reply": "- The deadline for the short-term right to reject is given as 2026-11-02, but the deadline for the six-year limitation period is given as 2032-10-03. This seems unusual and might be confusing.\n- The text mentions \"Consumer Credit Act 1974, s. 75\" but does not explain what this means or how it applies to the situation.\n- The phrase \"it stays here in red\" is unclear without context. What does \"it\" refer to, and why is it in red?\n- The section \"What it does not claim\" states that it does not give legal advice, but it provides detailed information about deadlines and remedies. This might be confusing for someone who is skeptical about the product's capabilities."
+  },
+  {
+   "who": "OWNER",
+   "part": 3,
+   "seconds": 132,
+   "reply": "- The exact meaning of \"tuned at least 0.80 and lower bound above 0\" in the context of claim S1 is not clear to me.\n- How the \"gate\" works in practice, especially in cases where it abstains, is not fully explained.\n- The phrase \"the model, the data and the code were frozen by hash before any model read a held-out complaint (SEAL2.md)\" is unclear without seeing the SEAL2.md file.\n- The significance of the \"prediction aborted, token repeat limit reached\" issue with qwen2.5:7b is not fully explained or its impact on the results."
+  },
+  {
+   "who": "OWNER",
+   "part": 4,
+   "seconds": 155,
+   "reply": "- \"No real client matter has been run.\" This statement is unclear without context on what a \"real client matter\" entails and how it differs from synthetic data.\n\n- \"The associate cited nothing the library did not give (0).\" This phrase is ambiguous and could be clearer in explaining what \"nothing the library did not give\" means in the context of the associate's work.\n\n- \"S1 missed its bar (tuned at least 0.80 and lower bound above 0; measured 40/80 · 1/80 · 0.375); S4 missed its bar (at least 0.90, and at most 0.10; measured 18/21 · 1/59); S5 missed its bar (at least 0.95, and none; measured 18/19 · 1).\" These bar measurements are difficult to interpret without understanding the context and the specific criteria for each bar.\n\n- \"One line is the model's own words: its one-sentence summary of the complaint.\" This statement is unclear about how the model's summary is used in the final output and its role in the review process."
+  },
+  {
+   "who": "OWNER",
+   "part": 5,
+   "seconds": 128,
+   "reply": "- The exact process for training the adapter is not clear. How do you draft the memos and what specific steps are involved in the training phase?\n- The cost case example uses starting values as an example intake. It would be helpful to see a more detailed breakdown of the costs involved.\n- The phrase \"The bigger model stands in for a rented black box\" is unclear. Could you provide more details on what this means in practical terms?\n- The results section mentions \"S1 (failed)\" and \"S2 (held)\" but does not explain what these acronyms stand for. Could you clarify their meanings?"
+  },
+  {
+   "who": "OWNER",
+   "part": 6,
+   "seconds": 136,
+   "reply": "- \"No one yet: this is the showcase.\" This implies there is no real-world usage yet, which might be a gap in terms of credibility.\n\n- \"The bigger model on its own cited 7 verified provisions that did not apply, and 111 from outside the table.\" This number (111) seems high and might be unconvincing without more context.\n\n- \"After the seal it was given two fairer goes, the grammar off and the law handed to it: 1.3% and 0%, against the associate’s 86.3% (“Measured after the seal”, under the result).\" The comparison to the associate's 86.3% might be hard to interpret without knowing the exact nature of the associate's work.\n\n- \"The code is MIT.\" This is a general statement and does not provide specific details about the support, SLA, warranty, or liability, which might be important for a business decision."
+  }
+ ],
+ "finished": "2026-11-28T17:21:52.309Z",
+ "snapshotSha256": "83143cc986a858127a82b09b820800602d2b0c527f1928cc2d6940cdc00a30ef",
+ "note": "The file field was a local path; it is replaced by the page name and the SHA-256 of the exact page the walk read. Every reading is as the tool wrote it."
+}
