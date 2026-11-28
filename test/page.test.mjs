@@ -110,3 +110,34 @@ test('the post-seal audit kernel\'s witness receipt is for the kernel and tests 
   assert.equal(w.tests.sha256, sha('test/audit.test.mjs'), 'test/audit.test.mjs changed since the gate ran');
   assert.equal(w.killed, w.total); assert.equal(w.survived, 0);
 });
+
+// ---- the house standard (tools/build-house.mjs): the page holds to it and cannot drift back ------------------------
+// The seven-rule ship gate and the reading check, vendored byte for byte from the house standard (pinned above); index.html
+// is exactly what tools/build-house.mjs builds from page/legacy.html and the records; nothing the old page said is lost;
+// app.mjs is loaded as before; and the policy still allows scripts and requests from this site only.
+import STANDARD from '../vendor/house/standard.mjs';
+import { check as plain } from '../vendor/house/plain.mjs';
+import { build } from '../tools/build-house.mjs';
+const flat = (h) => h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+
+test('house: the page passes all seven house-standard rules and the reading check', () => {
+  const r = STANDARD.check(html), p = plain(html);
+  assert.equal(r.pass, true, r.rules.filter((x) => !x.pass).map((x) => `${x.id} ${x.name}: ${x.why}`).join('\n'));
+  assert.equal(p.pass, true, p.rules.filter((x) => !x.pass).map((x) => `${x.id} ${x.name}: ${x.why}`).join('\n'));
+});
+test('house: index.html is exactly what tools/build-house.mjs builds', () => {
+  assert.equal(html.split('\r\n').join('\n'), build(), 'run node tools/build-house.mjs');
+});
+test('house: nothing the old page said is lost, and app.mjs still runs the page', () => {
+  const legacy = read('page/legacy.html'), have = flat(html);
+  const lost = [...new Set(flat(legacy.slice(legacy.indexOf('<body'))).split(' ').filter((w) => w.length > 3 && !have.includes(w)))];
+  assert.deepEqual(lost, [], 'the old page lost words');
+  assert.match(html, /<script type="module" src="app\.mjs"><\/script>/);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, 'no inline script: the policy allows this site\'s files only');
+  assert.match(html, /script-src 'self';/);
+  assert.doesNotMatch(html, /<(img|script|iframe|link)\b[^>]*\b(src|href)="https?:/i, 'nothing loaded from another site');
+});
+test('house: the credit line, the supplier, support terms and the name Kar are on the page', () => {
+  const t = flat(html);
+  for (const s of ['Powered by the Konomi architecture, created by Thomas Frumkin.', 'AI Native Solutions', 'Built by Kar', 'Support is agreed per deployment']) assert.ok(t.includes(s), s);
+});

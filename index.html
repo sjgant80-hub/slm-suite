@@ -2,87 +2,368 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The SLM Suite · a legal associate</title>
 <meta name="description" content="Industry models the Konomi way. Vertical #1: a UK consumer-claim triage associate. A small model trained on a laptop reads; a verified library of real legislation reasons; a gate never invents the law and abstains when a fact is missing.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <style>
-:root{--bg:#f7f5f0;--panel:#ffffff;--ink:#1d1c1a;--muted:#6b665c;--line:rgba(29,28,26,.12);--accent:#3f6b47;--accent-dim:rgba(63,107,71,.10);--win:#2f7a3d;--tie:#a5701c;--bad:#b3452c;--px0:#ffffff;--px1:#1d1c1a;--mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace;--sans:'Inter',-apple-system,system-ui,sans-serif;--serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a1e;--panel:#212127;--ink:#e8e4db;--muted:#928d80;--line:rgba(232,228,219,.12);--accent:#7a9c7e;--accent-dim:rgba(122,156,126,.14);--win:#7acc85;--tie:#d4a052;--bad:#d67a5a;--px0:#212127;--px1:#e8e4db}}
-:root[data-theme="dark"]{--bg:#1a1a1e;--panel:#212127;--ink:#e8e4db;--muted:#928d80;--line:rgba(232,228,219,.12);--accent:#7a9c7e;--accent-dim:rgba(122,156,126,.14);--win:#7acc85;--tie:#d4a052;--bad:#d67a5a;--px0:#212127;--px1:#e8e4db}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none !important}
-html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-main{max-width:1040px;margin:0 auto;padding:0 16px 64px}
-nav.top{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;padding:8px 16px;font-family:var(--mono);font-size:12px}
-nav.top a{color:var(--muted);text-decoration:none} nav.top a:hover{color:var(--accent)}
-header.hero{max-width:1040px;margin:0 auto;padding:36px 16px 10px}
-h1{font-family:var(--serif);font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:600}
-.lede{font-size:19px;color:var(--muted);max-width:780px;margin-top:10px}
-.verdictline{font-size:17px;margin-top:12px;max-width:780px}
-section{margin-top:40px}
-h2{font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:8px}
-h3{font-size:16px;margin:16px 0 6px}
-p+p{margin-top:8px} ul,ol{padding-left:22px} li{margin:4px 0}
-.muted{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.card .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.card .big{font-size:26px;font-weight:600;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.card .vs{font-size:14px;color:var(--muted)}
-.chip{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;padding:2px 10px;border-radius:12px;white-space:nowrap}
-.chip.win{background:color-mix(in srgb,var(--win) 15%,transparent);color:var(--win)} .chip.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-.synthtag{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--tie);text-transform:uppercase;vertical-align:1px}
-.synthbadge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--tie);background:color-mix(in srgb,var(--tie) 14%,transparent);border:1px solid color-mix(in srgb,var(--tie) 40%,transparent);padding:3px 9px;border-radius:10px;text-transform:uppercase;vertical-align:4px}
-.bar{height:10px;border-radius:5px;background:var(--line);margin:3px 0;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);transition:width .08s linear} .bar.m i{background:var(--muted)}
-button{font:inherit;font-size:15px;color:#fff;background:var(--accent);border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
-button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--tie);outline-offset:2px}
-button:disabled{opacity:.55;cursor:progress}
-select{font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:10px}
-td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-th{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.tablewrap{overflow-x:auto}
-.ok{color:var(--win);font-weight:600} .no{color:var(--bad);font-weight:600}
-.svgwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
-.svgwrap svg{display:block;min-width:680px;width:100%;height:auto}
-code{font-family:var(--mono);font-size:.88em;background:var(--accent-dim);padding:1px 5px;border-radius:3px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.controls label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
-.controls input{width:90px;font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
-.stage{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:18px;align-items:start;margin-top:10px}
-.stage canvas{width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--px0);image-rendering:pixelated}
-.fits{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-family:var(--mono);font-size:12.5px}
-.fits .bar{margin:0}
-.fits .win i{background:var(--win)}
-.readout{font-size:15px;margin-top:8px}
-.memories{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
-.memories figure{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.memories canvas{width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:4px;image-rendering:pixelated;background:var(--px0)}
-.timeline{list-style:none;padding:0;border-left:2px solid var(--accent);margin-top:10px}
-.timeline li{padding:4px 0 8px 14px;position:relative}
-.timeline li::before{content:'';position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.timeline b{font-family:var(--mono);font-size:12.5px}
-footer{max-width:1040px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-footer p+p{margin-top:6px}
-@media (max-width:640px){.stage{grid-template-columns:1fr}.stage canvas{max-width:260px}td,th{padding:6px 5px;font-size:13.5px}}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only (scope() from the house standard) */
+.legacy{--bg:#f7f5f0;--panel:#ffffff;--ink:#1d1c1a;--muted:#6b665c;--line:rgba(29,28,26,.12);--accent:#3f6b47;--accent-dim:rgba(63,107,71,.10);--win:#2f7a3d;--tie:#a5701c;--bad:#b3452c;--px0:#ffffff;--px1:#1d1c1a;--mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace;--sans:'Inter',-apple-system,system-ui,sans-serif;--serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif}
+.legacy{--bg:#1a1a1e;--panel:#212127;--ink:#e8e4db;--muted:#928d80;--line:rgba(232,228,219,.12);--accent:#7a9c7e;--accent-dim:rgba(122,156,126,.14);--win:#7acc85;--tie:#d4a052;--bad:#d67a5a;--px0:#212127;--px1:#e8e4db}
+.legacy [hidden]{display:none !important}
+.legacy a{color:var(--accent)}
+.legacy .lede{font-size:19px;color:var(--muted);max-width:780px;margin-top:10px}
+.legacy .verdictline{font-size:17px;margin-top:12px;max-width:780px}
+.legacy section{margin-top:40px}
+.legacy h2{font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:8px}
+.legacy h3{font-size:16px;margin:16px 0 6px}
+.legacy p+p{margin-top:8px}
+.legacy ul,.legacy ol{padding-left:22px}
+.legacy li{margin:4px 0}
+.legacy .muted{color:var(--muted)}
+.legacy .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.legacy .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.legacy .card .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.legacy .card .big{font-size:26px;font-weight:600;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.legacy .card .vs{font-size:14px;color:var(--muted)}
+.legacy .chip{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;padding:2px 10px;border-radius:12px;white-space:nowrap}
+.legacy .chip.win{background:color-mix(in srgb,var(--win) 15%,transparent);color:var(--win)}
+.legacy .chip.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.legacy .synthtag{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--tie);text-transform:uppercase;vertical-align:1px}
+.legacy .synthbadge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--tie);background:color-mix(in srgb,var(--tie) 14%,transparent);border:1px solid color-mix(in srgb,var(--tie) 40%,transparent);padding:3px 9px;border-radius:10px;text-transform:uppercase;vertical-align:4px}
+.legacy .bar{height:10px;border-radius:5px;background:var(--line);margin:3px 0;overflow:hidden}
+.legacy .bar i{display:block;height:100%;background:var(--accent);transition:width .08s linear}
+.legacy .bar.m i{background:var(--muted)}
+.legacy button{font:inherit;font-size:15px;color:#fff;background:var(--accent);border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+.legacy button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.legacy button:focus-visible,.legacy input:focus-visible,.legacy select:focus-visible{outline:2px solid var(--tie);outline-offset:2px}
+.legacy button:disabled{opacity:.55;cursor:progress}
+.legacy select{font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.legacy table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:10px}
+.legacy td,.legacy th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.legacy th{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.legacy td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.legacy .tablewrap{overflow-x:auto}
+.legacy .ok{color:var(--win);font-weight:600}
+.legacy .no{color:var(--bad);font-weight:600}
+.legacy .svgwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.legacy .svgwrap svg{display:block;min-width:680px;width:100%;height:auto}
+.legacy code{font-family:var(--mono);font-size:.88em;background:var(--accent-dim);padding:1px 5px;border-radius:3px}
+.legacy .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.legacy .controls label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.legacy .controls input{width:90px;font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.legacy .stage{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:18px;align-items:start;margin-top:10px}
+.legacy .stage canvas{width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--px0);image-rendering:pixelated}
+.legacy .fits{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-family:var(--mono);font-size:12.5px}
+.legacy .fits .bar{margin:0}
+.legacy .fits .win i{background:var(--win)}
+.legacy .readout{font-size:15px;margin-top:8px}
+.legacy .memories{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.legacy .memories figure{text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.legacy .memories canvas{width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:4px;image-rendering:pixelated;background:var(--px0)}
+.legacy .timeline{list-style:none;padding:0;border-left:2px solid var(--accent);margin-top:10px}
+.legacy .timeline li{padding:4px 0 8px 14px;position:relative}
+.legacy .timeline li::before{content:'';position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.legacy .timeline b{font-family:var(--mono);font-size:12.5px}
+@media (max-width:640px){.legacy .stage{grid-template-columns:1fr}.legacy .stage canvas{max-width:260px}.legacy td,.legacy th{padding:6px 5px;font-size:13.5px}}
+@media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 8px;padding:18px 0 4px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(174,190,203,.18);border-radius:999px;color:var(--soft);text-decoration:none;font:500 .88rem var(--mono,'JetBrains Mono',monospace)}
+.jump a:hover,.jump a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.35em 0}
+.glass .legacy section{margin-top:0}.glass .legacy section+section{margin-top:32px}
+.glass .legacy pre{white-space:pre-wrap;overflow-wrap:anywhere}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px;overflow-x:auto}
+details.fold .legacy section{margin-top:0}
+details.fold>.legacy>section>h2:first-child{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.legacy .cards>*,.legacy .stage>*{min-width:0}
+.acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
+.acts .act p{margin:0;color:var(--soft)}
+ul.walk li{margin:.4em 0}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Sections">
-  <a href="#result">The result</a><a href="#watch">Watch it work</a><a href="#try">Try your own facts</a><a href="#what">What it is</a><a href="#words">Words</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#contract">What it will not do</a><a href="#adoption">Adoption</a><a href="#paper">White paper</a><a href="#business">For business</a>
-</nav>
+<main id="top">
 <header class="hero">
-  <h1>A legal associate that shows its reasoning and never invents the law.</h1>
-  <p class="lede">The first of a suite of industry models built the Konomi way. A small model, trained on this laptop, reads a consumer's complaint. A verified library of real UK legislation works out the rights, the remedy and the deadlines. A gate lets nothing through that the library didn't give, and abstains when the model reports a critical fact missing. A qualified human reviews every word, and must: the small model's reading of the facts is the weak link, as the result below shows.</p>
-  <p class="verdictline" id="verdictline">Loading the record…</p>
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's records: cyan when it holds, red when it failed, kept in view."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">A small model that reads; the law that reasons</p>
+    <h1>A legal helper that shows its working, and <em>never makes up the law.</em></h1>
+    <p class="lede reveal">It reads a shopper's complaint and works out their rights under UK consumer law. A small model reads the facts. Rules taken from the real law work out the answer. If a fact is missing, it says so. A qualified person checks every answer.</p>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Reading the sealed record.</p>
 </header>
-<main>
-<section id="result">
+
+<div class="wrap"><nav class="jump" aria-label="On this page"><a href="#result">The result</a><a href="#watch">Watch it work</a><a href="#try">Try your own facts</a><a href="#what">What it is</a><a href="#words">Words</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#contract">What it will not do</a><a href="#adoption">Adoption</a><a href="#paper">White paper</a><a href="#business">For business</a></nav></div>
+
+<section class="pad" id="receipts">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not claimed</p>
+    <h2 class="claim reveal">Read from the sealed record. <b>Each number has its source one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now" data-rec="stack">…</span></div><div class="lab">of the test complaints it got exactly right, or rightly said it could not tell. The small model, inside the checks. Test complaints are made up, not real cases.</div><a class="src" href="data/record.json">receipt: the sealed record ↗</a></div><div class="stat reveal"><div class="n"><span class="bad" data-rec="raw">…</span></div><div class="lab">for a model fourteen times bigger, asked on its own, on the same complaints. Shown in red as the thing it is measured against.</div><a class="src" href="data/record.json">receipt: the same record ↗</a></div><div class="stat reveal"><div class="n"><span class="now" data-rec="held">…</span><span class="was" style="font-size:.42em"> of <span class="" data-rec="claims">…</span></span></div><div class="lab">claims held that were written down, with their bar, before any test was read. The ones that failed are kept and shown as failed.</div><a class="src" href="CLAIMS.md">receipt: the claims, written first ↗</a></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="start-now">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps. <b>No sign-up.</b></h2>
+    <ol class="steps-now reveal">
+      <li>Pick a complaint in the first box below. See what the model read, and the answer the rules gave.</li>
+      <li>Set your own facts in the second box. Clear a date and watch it say what it needs.</li>
+      <li>Open <a href="#result">the result</a> to see every claim, including the ones that failed.</li>
+    </ol>
+    <p class="sub reveal">Everything below runs here, in your browser. The model's answers were recorded on a laptop; the rules run live.</p>
+  </div>
+</section>
+
+<section class="pad proof" id="glass-wrap">
+  <div class="wrap">
+    <p class="kline reveal">Try it: it runs here, in your browser</p>
+    <div class="glass"><div class="legacy"><section id="watch">
+  <h2>Watch it work, on a complaint it never saw</h2>
+  <p>Pick a test complaint. See what the small model read from it, and the answer the rules give, worked out here.</p>
+  <details class="fold"><summary>The original words for this box</summary><div class="legacy">
+  <p>Pick a held-out complaint. You see what the trained model read from it (recorded when it ran on this laptop), then the library and the gate turn that into the memo <b>live, in your tab</b>. Beside it is what the bigger model said on its own (also recorded), with its citations checked against the verified table.</p></div></details>
+  <div class="controls"><label>complaint <select id="w-pick"></select></label><button id="w-prev" class="ghost">Previous</button><button id="w-next" class="ghost">Next</button></div>
+  <div class="cards" style="align-items:start">
+    <div class="card"><div class="k">The complaint</div><p id="w-text" style="margin-top:6px"></p><p class="muted" id="w-today"></p></div>
+    <div class="card"><div class="k">What the trained model read <span class="muted">(recorded)</span></div><pre id="w-facts" style="white-space:pre-wrap;font-size:12.5px"></pre></div>
+  </div>
+  <div class="cards" style="align-items:start;margin-top:12px">
+    <div class="card"><div class="k">The associate's memo <span class="muted">(library and gate, live)</span></div><pre id="w-memo" style="white-space:pre-wrap;font-size:13px"></pre><p id="w-verdict"></p><p id="w-summarycheck" style="font-size:13.5px"></p></div>
+    <div class="card"><div class="k">qwen2.5:7b on its own <span class="muted">(recorded)</span></div><pre id="w-raw" style="white-space:pre-wrap;font-size:12.5px"></pre><p id="w-rawcheck"></p></div>
+  </div>
+</section>
+<section id="try">
+  <h2>Try your own facts</h2>
+  <p>Set the facts yourself. The rules answer here, the same way every time. Clear a date and it says what it needs.</p>
+  <details class="fold"><summary>The original words for this box</summary><div class="legacy">
+  <p>Set the facts of a complaint yourself and the library and the gate answer in your tab. No model is involved here: this is the reasoning layer on its own, and it gives the same answer every time.</p>
+  <p class="muted">Clear a date to see the associate abstain and name what it needs.</p></div></details>
+  <div class="controls" id="t-form">
+    <label>what <select id="t-kind"><option value="goods">goods</option><option value="service">a service</option></select></label>
+    <label>bought <select id="t-channel"><option value="shop">in a shop</option><option value="online">online</option><option value="phone">by phone</option></select></label>
+    <label>price £ <input id="t-price" type="number" min="0" step="0.01" value="450"></label>
+    <label>paid by <select id="t-paid"><option>credit card</option><option>debit card</option><option>cash</option><option>bank transfer</option></select></label>
+    <label>bought on <input id="t-bought" type="date" value="2026-10-01"></label>
+    <label>delivered on <input id="t-delivered" type="date" value="2026-10-03"></label>
+    <label>fault appeared <input id="t-fault" type="date" value="2026-10-20"></label>
+    <label>failed repairs <input id="t-repairs" type="number" min="0" max="9" value="0"></label>
+    <label><input id="t-mind" type="checkbox"> just changed their mind</label>
+    <label>today <input id="t-today" type="date" value="2026-10-25"></label>
+  </div>
+  <pre id="t-memo" style="white-space:pre-wrap;font-size:13px;margin-top:10px"></pre>
+</section></div></div>
+  </div>
+</section>
+
+<section class="pad" id="built">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Small files, one job each. <b>Each one tested by breaking it.</b></h2>
+    <div class="stack reveal"><div class="srow" title="stack/gate.mjs"><div class="d">01</div><div class="nm"><b>The gate</b><span>checks the model’s facts, and stops anything the library did not give</span><span class="tag cy">34 of 34 breaks caught</span></div></div><div class="srow" title="stack/memo.mjs"><div class="d">02</div><div class="nm"><b>The memo</b><span>writes the answer, with the review label on every one</span><span class="tag cy">2 of 2 breaks caught</span></div></div><div class="srow" title="stack/score.mjs"><div class="d">03</div><div class="nm"><b>The scorer</b><span>marks the small model and the big one by the same rule</span><span class="tag cy">55 of 55 breaks caught</span></div></div><div class="srow" title="verticals/legal/library.mjs"><div class="d">04</div><div class="nm"><b>The verified library</b><span>works out the rights, the remedy and every date from the law</span><span class="tag cy">18 of 18 breaks caught</span></div></div><div class="srow" title="verticals/legal/scenarios.mjs"><div class="d">05</div><div class="nm"><b>The complaints</b><span>writes the test complaints from known facts, so the right answer is known</span><span class="tag cy">42 of 42 breaks caught</span></div></div><div class="srow" title="verticals/legal/vertical.mjs"><div class="d">06</div><div class="nm"><b>The legal pack</b><span>holds what is legal-only: the facts it reads and the words it uses</span><span class="tag cy">1 of 1 breaks caught</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">A first screen for consumer claims. <b>Something for each role.</b></h2>
+    <div class="acts"><div class="act reveal"><b>Managing partner</b><p>A first look at each complaint that shows its working, cites only checked law, and says when it cannot tell.</p></div><div class="act reveal"><b>Finance</b><p>No fee for each seat or each use. The cost case works from your own numbers. <a href="#business">Work it out</a>.</p></div><div class="act reveal"><b>Risk and compliance</b><p>Nothing leaves your building. A qualified person reviews every answer and owns it.</p></div><div class="act reveal"><b>IT</b><p>A small model, one small extra file and a few scripts. It runs with the network switched off.</p></div><div class="act reveal"><b>The fee earners</b><p>The first screen is done when they open the file. They check it, rather than start from nothing.</p></div></div>
+  </div>
+</section>
+
+<section class="pad" id="said">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
+      <p>It does not give legal advice. A qualified person checks every answer and owns any use of it.</p>
+      <p>Every test complaint is made up by this repository's own generator. No real client matter has been run.</p>
+      <p>It covers one narrow area: shoppers' claims about goods, services and online buying, in England and Wales.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>The small model can misread a fact. The rules cannot tell when that happens, so the person checking is what catches it.</p>
+      <p>Its one-line summary is the model's own words. It can name something the client never said. The result counts how often.</p>
+      <p>Real complaints are messier than made-up ones. A client build is trained and tested again on that firm's own.</p></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>It runs on your own machines, with the network switched off. This page loads only its own files.</p>
+      <p>The code is open under the MIT licence. The law it uses is public, under the Open Government Licence.</p>
+      <p>It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
+      <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
+    <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
+      <p>This page was rebuilt to the house standard. Every part of the old page is below, one click away.</p>
+      <p>The page's script, the sealed record, the model and the rules were not changed.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
+      <p>No buyer walk is recorded for this version of the page yet.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="full">
+  <div class="wrap">
+    <p class="kline reveal">Every detail is still here</p>
+    <h2 class="claim reveal">Every part in full. <b>One click opens each.</b></h2>
+<details class="fold" id="fold-opening"><summary>The original opening, and the record’s verdict</summary><div class="legacy"><p><b>A legal associate that shows its reasoning and never invents the law.</b></p>
+  <p class="lede">The first of a suite of industry models built the Konomi way. A small model, trained on this laptop, reads a consumer's complaint. A verified library of real UK legislation works out the rights, the remedy and the deadlines. A gate lets nothing through that the library didn't give, and abstains when the model reports a critical fact missing. A qualified human reviews every word, and must: the small model's reading of the facts is the weak link, as the result below shows.</p>
+  <p class="verdictline" id="verdictline">Loading the record…</p></div></details>
+<details class="fold" id="fold-result"><summary>The result</summary><div class="legacy"><section id="result">
   <h2>The result <span class="synthbadge" title="No real client matter has been run. Every number in this section is measured on synthetic complaints.">Synthetic data</span></h2>
   <p class="muted">Each claim was written down with its bar before any code (<a href="CLAIMS.md">CLAIMS.md</a>). The model, the data and the code were frozen by hash before any model read a held-out complaint (<a href="SEAL2.md">SEAL2.md</a>). A claim that misses its bar is kept and shown as failed. Every number is read from the committed record.</p>
   <div class="tablewrap"><table id="claims"><thead><tr><th>Claim</th><th>What it says</th><th>Measured <span class="synthtag">synthetic</span></th><th>Bar</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
@@ -97,44 +378,13 @@ footer p+p{margin-top:6px}
   <p class="muted"><b>SYNTHETIC DATA · What these numbers are measured on.</b> Synthetic complaints: written by this repository's own generator from structured facts, in phrasings the model never trained on, with the truth computed by the verified library. No real client matter has been run. A client build retrains the adapter on that firm's own intakes, with consent, and is judged the same way on a held-out set of its own before anyone relies on it.</p>
   <h3>What the result says</h3>
   <p id="lesson">…</p>
-</section>
-<section id="watch">
-  <h2>Watch it work, on a complaint it never saw</h2>
-  <p>Pick a held-out complaint. You see what the trained model read from it (recorded when it ran on this laptop), then the library and the gate turn that into the memo <b>live, in your tab</b>. Beside it is what the bigger model said on its own (also recorded), with its citations checked against the verified table.</p>
-  <div class="controls"><label>complaint <select id="w-pick"></select></label><button id="w-prev" class="ghost">Previous</button><button id="w-next" class="ghost">Next</button></div>
-  <div class="cards" style="align-items:start">
-    <div class="card"><div class="k">The complaint</div><p id="w-text" style="margin-top:6px"></p><p class="muted" id="w-today"></p></div>
-    <div class="card"><div class="k">What the trained model read <span class="muted">(recorded)</span></div><pre id="w-facts" style="white-space:pre-wrap;font-size:12.5px"></pre></div>
-  </div>
-  <div class="cards" style="align-items:start;margin-top:12px">
-    <div class="card"><div class="k">The associate's memo <span class="muted">(library and gate, live)</span></div><pre id="w-memo" style="white-space:pre-wrap;font-size:13px"></pre><p id="w-verdict"></p><p id="w-summarycheck" style="font-size:13.5px"></p></div>
-    <div class="card"><div class="k">qwen2.5:7b on its own <span class="muted">(recorded)</span></div><pre id="w-raw" style="white-space:pre-wrap;font-size:12.5px"></pre><p id="w-rawcheck"></p></div>
-  </div>
-</section>
-<section id="try">
-  <h2>Try your own facts</h2>
-  <p>Set the facts of a complaint yourself and the library and the gate answer in your tab. No model is involved here: this is the reasoning layer on its own, and it gives the same answer every time.</p>
-  <div class="controls" id="t-form">
-    <label>what <select id="t-kind"><option value="goods">goods</option><option value="service">a service</option></select></label>
-    <label>bought <select id="t-channel"><option value="shop">in a shop</option><option value="online">online</option><option value="phone">by phone</option></select></label>
-    <label>price £ <input id="t-price" type="number" min="0" step="0.01" value="450"></label>
-    <label>paid by <select id="t-paid"><option>credit card</option><option>debit card</option><option>cash</option><option>bank transfer</option></select></label>
-    <label>bought on <input id="t-bought" type="date" value="2026-10-01"></label>
-    <label>delivered on <input id="t-delivered" type="date" value="2026-10-03"></label>
-    <label>fault appeared <input id="t-fault" type="date" value="2026-10-20"></label>
-    <label>failed repairs <input id="t-repairs" type="number" min="0" max="9" value="0"></label>
-    <label><input id="t-mind" type="checkbox"> just changed their mind</label>
-    <label>today <input id="t-today" type="date" value="2026-10-25"></label>
-  </div>
-  <pre id="t-memo" style="white-space:pre-wrap;font-size:13px;margin-top:10px"></pre>
-  <p class="muted">Clear a date to see the associate abstain and name what it needs.</p>
-</section>
-<section id="what">
+</section></div></details>
+<details class="fold" id="fold-what"><summary>What this is</summary><div class="legacy"><section id="what">
   <h2>What this is</h2>
   <p>Simon's SLM Suite: one shared stack, and a model per industry where only the training data and the domain's rules change. Each finished one is both a showcase a prospect can test and the template for the next real client in that industry. Legal is first and built deep, because building it builds the shared stack.</p>
   <p>This associate does the first screen on a consumer's complaint about goods, a service or an online purchase, under the law of England and Wales: which rights apply, which remedy, which deadlines matter, and an angle a busy reader might miss. It assists. A qualified human reviews it and owns any use of it.</p>
-</section>
-<section id="words">
+</section></div></details>
+<details class="fold" id="fold-words"><summary>Words on this page</summary><div class="legacy"><section id="words">
   <h2>Words on this page</h2>
   <div class="tablewrap"><table>
     <tr><td><b>SLM</b></td><td>A small language model: here Qwen2.5 with half a billion parameters, small enough to train and run on a laptop.</td></tr>
@@ -146,8 +396,8 @@ footer p+p{margin-top:6px}
     <tr><td><b>Section 75</b></td><td>Consumer Credit Act 1974, s. 75: when a single item costing over one hundred pounds and up to thirty thousand pounds is paid for by credit card, the card issuer can be liable too. A classic angle that gets missed.</td></tr>
     <tr><td><b>Seal, mutation gate</b></td><td>Seal: the claims, then the frozen model and code, committed to the public record before the held-out set is read. Mutation gate: a tool (witness) that breaks the code in small ways and checks the tests catch every break.</td></tr>
   </table></div>
-</section>
-<section id="start">
+</section></div></details>
+<details class="fold" id="fold-start"><summary>Start here</summary><div class="legacy"><section id="start">
   <h2>Start here</h2>
   <ol>
     <li>Read <a href="#result">The result</a>, and the three-way table under it.</li>
@@ -155,8 +405,8 @@ footer p+p{margin-top:6px}
     <li>Set your own facts in <a href="#try">Try your own facts</a>, and clear a date to see it abstain.</li>
     <li>Off the page: clone the repo and run <code>node --test test/suite.test.mjs</code>, <code>node tools/data.mjs --check</code> and <code>node tools/eval.mjs --check</code>. To re-run the models you need the base model and the adapter on your own machine.</li>
   </ol>
-</section>
-<section id="how">
+</section></div></details>
+<details class="fold" id="fold-how"><summary>How it works</summary><div class="legacy"><section id="how">
   <h2>How it works</h2>
   <div class="svgwrap">
     <svg viewBox="0 0 900 200" role="img" aria-label="A complaint is read by the trained model into facts; the library computes the answer; the gate checks it; a human reviews">
@@ -181,13 +431,13 @@ footer p+p{margin-top:6px}
     <li><b>Propose.</b> Where an angle applies, such as section 75 against the card issuer, it is added, marked as a proposal.</li>
     <li><b>Hand over.</b> Every memo ends with the review label: a qualified human reviews it and owns any use of it.</li>
   </ol>
-</section>
-<section id="blueprint">
+</section></div></details>
+<details class="fold" id="fold-blueprint"><summary>Blueprint</summary><div class="legacy"><section id="blueprint">
   <h2>Blueprint</h2>
   <div class="cards" id="parts"></div>
   <p class="muted" style="margin-top:8px">What is shared and what is legal: <code>stack/</code> is the template every vertical reuses unchanged. <code>verticals/legal/</code> is all that changes: the law table, the library's rules, the fact schema and the words.</p>
-</section>
-<section id="contract">
+</section></div></details>
+<details class="fold" id="fold-contract"><summary>What it will not do</summary><div class="legacy"><section id="contract">
   <h2>What it will not do</h2>
   <ul>
     <li>It does not give legal advice, decide anything, file anything or send anything. A qualified human reviews it and owns any use of it.</li>
@@ -195,8 +445,8 @@ footer p+p{margin-top:6px}
     <li>It does not guess a missing fact the answer depends on. It abstains and asks for it. (Its one-line summary can still name an item the client never mentioned; the audit under the result counts how often.)</li>
     <li>It covers one narrow area: consumer claims about goods, services and online purchases in England and Wales, under the provisions in its table. It is not a general legal tool.</li>
   </ul>
-</section>
-<section id="adoption">
+</section></div></details>
+<details class="fold" id="fold-adoption"><summary>Adoption</summary><div class="legacy"><section id="adoption">
   <h2>Adoption</h2>
   <h3>A pilot, step by step</h3>
   <ol>
@@ -207,8 +457,8 @@ footer p+p{margin-top:6px}
     <li>Run it beside your team, deciding nothing, until the reviewers trust it on what it does.</li>
   </ol>
   <p class="muted">What it runs on: a laptop CPU, as here. Training the adapter took <span id="t-train">…</span>; drafting one memo took about <span id="t-memotime">…</span> on the same CPU, which other work shared for part of the run. No GPU, no cloud service.</p>
-</section>
-<section id="paper">
+</section></div></details>
+<details class="fold" id="fold-paper"><summary>White paper: let the small model read and the law reason</summary><div class="legacy"><section id="paper">
   <h2>White paper: let the small model read and the law reason</h2>
   <p><b>The question.</b> Can a model small enough to train on a laptop, wrapped in a verified library and a gate, triage real-shaped legal complaints better than a bigger model answering on its own, without ever inventing the law?</p>
   <p><b>The method.</b> Fourteen provisions read on legislation.gov.uk; a rule engine over them; synthetic complaints written from structured facts, 360 to train and 80 held out in phrasings never seen; a LoRA adapter on Qwen2.5-0.5B trained on the CPU; the claims and bars sealed first, the model and code frozen by hash, the held-out set read once.</p>
@@ -221,8 +471,8 @@ footer p+p{margin-top:6px}
     <li>The bigger model stands in for a rented black box; it is a local qwen2.5:7b, not a commercial service.</li>
     <li>A 0.5B model trained in a couple of hours on a laptop CPU; a GPU would allow a bigger one.</li>
   </ul>
-</section>
-<section id="business">
+</section></div></details>
+<details class="fold" id="fold-business"><summary>For business</summary><div class="legacy"><section id="business">
   <h2>For business</h2>
   <div class="tablewrap"><table>
     <thead><tr><th>Who</th><th>What this means for them</th></tr></thead>
@@ -256,14 +506,22 @@ footer p+p{margin-top:6px}
   <p style="margin-top:10px">Supplied by <a href="https://www.ai-nativesolutions.com" rel="noopener">AI Native Solutions</a>; contact through that site. Support, SLA, warranty and liability are agreed per deployment. The code is MIT.</p>
   <p class="muted" style="margin-top:8px">Sources, as read into the cost basis:</p>
   <ul id="c-src" class="muted" style="font-size:13px"></ul>
-</section>
-</main>
-<footer>
-  <p>Contains public sector information licensed under the Open Government Licence v3.0: the provisions in <a href="verticals/legal/law.json">the verified table</a>, read on legislation.gov.uk.</p>
+</section></div></details>
+<details class="fold" id="fold-footer"><summary>The original footer: licences and credits</summary><div class="legacy"><p>Contains public sector information licensed under the Open Government Licence v3.0: the provisions in <a href="verticals/legal/law.json">the verified table</a>, read on legislation.gov.uk.</p>
   <p>Base model: Qwen2.5-0.5B-Instruct, the Qwen team, Apache-2.0. The complaints are synthetic, written by this repository's own generator.</p>
   <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
-  <p>MIT licence for the code · <a href="https://github.com/sjgant80-hub/slm-suite">source</a> · the SLM Suite, Vertical #1.</p>
+  <p>MIT licence for the code · <a href="https://github.com/sjgant80-hub/slm-suite">source</a> · the SLM Suite, Vertical #1.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The Small-Model Suite</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> The model reads. The law reasons.<br><span>›</span> A person decides.</div>
+  </div>
 </footer>
+</main>
 <script type="module" src="app.mjs"></script>
+<script type="module" src="page/house.mjs"></script>
 </body>
 </html>
