@@ -77,7 +77,7 @@ const failedIds = REC.verdicts.filter((v) => !v.pass).map((v) => v.id);
 // receipts: empty hooks page/house.mjs fills from data/record.json (claim S9: no measured number typed into the page)
 const hook = (k, cls) => `<span class="${cls}" data-rec="${k}">…</span>`;
 const receipts = [
-  { n: hook('stack', 'now'), lab: 'of the test complaints it got exactly right: the right claim, remedy and dates. Or it rightly said a key fact was missing. The complaints are made up.', src: 'data/record.json', what: 'the sealed record' },
+  { n: hook('stack', 'now'), lab: 'of the test complaints it got exactly right: the right claim, rights, remedy and dates. Or it rightly said a key fact was missing. The complaints are made up.', src: 'data/record.json', what: 'the sealed record' },
   { n: hook('raw', 'was'), lab: 'for a model fourteen times bigger, asked on its own, on the same complaints. This is the comparison, not a failure, so it is not shown in red.', src: 'data/record.json', what: 'the same record' },
   { n: `${hook('held', 'now')}<span class="was" style="font-size:.42em"> of ${hook('claims', '')}</span>`, lab: 'claims held that were written down, with their bar, before any test was read. The ones that failed are kept and shown as failed.', src: 'CLAIMS.md', what: 'the claims, written first' },
 ];
