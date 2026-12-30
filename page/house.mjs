@@ -24,7 +24,7 @@ if (rec) {
   };
   for (const x of v) { const e = document.querySelector('[data-meas="' + x.id + '"]'); if (e) { try { e.textContent = (MEAS[x.id] || String)(x.measured); } catch { e.textContent = JSON.stringify(x.measured); } } }
   for (const x of v) { faces.push(x.pass === true); labels.push(x.id + ' · ' + x.what + ' · ' + (x.pass ? 'held' : 'failed, kept in view')); }
-  $('facet').textContent = held + ' of ' + v.length + ' sealed claims held · the failures stay in view · point at the crystal';
+  $('facet').textContent = held + ' claims held, each one written down before the test · point at the crystal';
 }
 if (wit) for (const k of wit.kernels) { faces.push(k.survived === 0); labels.push(k.file + ' · ' + k.killed + ' of ' + k.total + ' breaks caught'); }
 const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });

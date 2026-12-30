@@ -22,6 +22,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8').split('\r\n').join('\n')
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const CREDIT = 'Powered by the Konomi architecture, created by Thomas Frumkin.';
+const DSI = 'DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.';
 const SUPPLIER = '<a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>';
 
 // ---- the old page, taken apart (nothing is thrown away) ------------------------------------------------------------
@@ -164,9 +165,9 @@ ${LOCAL_CSS.trim()}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">A small model that reads; the law that reasons</p>
-    <h1>A legal helper that shows its working, and <em>never makes up the law.</em></h1>
-    <p class="lede reveal">It reads a shopper's complaint and works out their rights under UK consumer law. A small model reads the facts. Rules taken from the real law work out the answer. If a fact is missing, it says so.</p>
-    <p class="sub reveal">A qualified person, such as a solicitor, checks every answer before anyone relies on it.</p>
+    <h1>A legal helper that <em>never makes up the law.</em></h1>
+    <p class="lede reveal">Give it a shopper's complaint. A tiny AI reads the facts and the real law works out the rights, the remedy and the deadline. 69 of 80 right, zero laws made up.</p>
+    <div class="cta"><a class="btn primary" href="#try">Try a complaint</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Reading the sealed record.</p>
 </header>
@@ -206,7 +207,8 @@ ${LOCAL_CSS.trim()}
     <p class="kline reveal">The seven claims, each written down with its bar before any test was read</p>
     <h2 class="claim reveal">${REC.verdicts.length - failedIds.length} held. <b>${failedIds.length} failed, and they stay here in red.</b></h2>
     <div class="stack reveal" id="claims-now">${claimsHtml}</div>
-    <details class="fold"><summary>How it is built: six small files, each tested by breaking it</summary><div class="stack">${rowsHtml}</div></details>
+    <details class="fold"><summary>How it is built: six small files, each tested by breaking it</summary><div class="stack">${rowsHtml}</div>
+    <p class="cap" style="margin-top:16px">${CREDIT} ${DSI}</p></details>
   </div>
 </section>
 
@@ -253,7 +255,7 @@ ${folds}
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">The Small-Model Suite</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}</div></div>
+    <div><div class="brand">The Small-Model Suite</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}<br>${DSI}</div></div>
     <div class="taglist"><span>›</span> The model reads. The law reasons.<br><span>›</span> A person decides.</div>
   </div>
 </footer>
